@@ -34,6 +34,11 @@ import {
   registerUser,
   verifyOtp,
 } from './utils/auth';
+import { MainLayout } from './components/Layout/MainLayout';
+import { Dashboard } from './pages/Dashboard';
+import { User } from './pages/User';
+import { SalesOrder } from './pages/SalesOrder';
+import { Brand } from './pages/Brand';
 
 function TabPanel({ children, value, index }) {
   return (
@@ -59,64 +64,128 @@ function tabProps(index) {
 let theme = createTheme({
   palette: {
     primary: {
-      main: '#b14d18',
-      light: '#f4d3b4',
-      dark: '#7e3310',
+      main: '#0066cc', // Professional blue
+      light: '#e6f0ff',
+      dark: '#004499',
+      contrastText: '#ffffff',
     },
     secondary: {
-      main: '#2d5960',
+      main: '#6366f1', // Elegant indigo accent
+      light: '#eef2ff',
+      dark: '#4f46e5',
+      contrastText: '#ffffff',
     },
     background: {
-      default: '#f7efe3',
-      paper: 'rgba(255, 252, 247, 0.92)',
+      default: '#f8fafc',
+      paper: '#ffffff',
     },
     success: {
-      main: '#2e7d57',
+      main: '#10b981',
+      light: '#d1fae5',
+      dark: '#047857',
+    },
+    error: {
+      main: '#ef4444',
+      light: '#fee2e2',
+      dark: '#dc2626',
+    },
+    warning: {
+      main: '#f59e0b',
+      light: '#fef3c7',
+      dark: '#d97706',
+    },
+    info: {
+      main: '#3b82f6',
+      light: '#dbeafe',
+      dark: '#1d4ed8',
+    },
+    divider: 'rgba(0, 0, 0, 0.08)',
+    text: {
+      primary: '#1e293b',
+      secondary: '#64748b',
+      disabled: 'rgba(30, 41, 59, 0.38)',
     },
   },
   shape: {
-    borderRadius: 24,
+    borderRadius: 12,
   },
   typography: {
-    fontFamily: ['Trebuchet MS', 'Segoe UI Variable Text', 'sans-serif'].join(','),
+    fontFamily: [
+      '-apple-system',
+      'BlinkMacSystemFont',
+      '"Segoe UI"',
+      'Roboto',
+      '"Helvetica Neue"',
+      'sans-serif',
+    ].join(','),
     h1: {
-      fontFamily: ['Georgia', 'Times New Roman', 'serif'].join(','),
+      fontSize: '2.5rem',
       fontWeight: 700,
-      letterSpacing: '-0.04em',
-      lineHeight: 0.98,
+      letterSpacing: '-0.02em',
+      lineHeight: 1.2,
+    },
+    h2: {
+      fontSize: '2rem',
+      fontWeight: 700,
+      letterSpacing: '-0.01em',
+      lineHeight: 1.3,
+    },
+    h3: {
+      fontSize: '1.75rem',
+      fontWeight: 700,
+      letterSpacing: '-0.01em',
+      lineHeight: 1.3,
     },
     h4: {
-      fontFamily: ['Georgia', 'Times New Roman', 'serif'].join(','),
-      fontWeight: 700,
-      letterSpacing: '-0.03em',
+      fontSize: '1.5rem',
+      fontWeight: 600,
+      letterSpacing: '0em',
+      lineHeight: 1.4,
+    },
+    body1: {
+      fontSize: '1rem',
+      fontWeight: 400,
+      lineHeight: 1.6,
+    },
+    body2: {
+      fontSize: '0.875rem',
+      fontWeight: 400,
+      lineHeight: 1.57,
     },
     button: {
       textTransform: 'none',
+      fontWeight: 600,
+      fontSize: '1rem',
+    },
+    overline: {
+      textTransform: 'uppercase',
       fontWeight: 700,
+      fontSize: '0.75rem',
+      letterSpacing: '0.12em',
     },
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        html: {
+          scrollBehavior: 'smooth',
+        },
         body: {
-          background:
-            'radial-gradient(circle at top left, rgba(255, 242, 205, 0.96), transparent 32%), linear-gradient(180deg, #fffaf4 0%, #f3e1c8 100%)',
+          background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
           minHeight: '100vh',
-          '&::before': {
-            content: '""',
-            position: 'fixed',
-            inset: 0,
-            pointerEvents: 'none',
-            background:
-              'radial-gradient(circle at 18% 20%, rgba(255, 214, 163, 0.34), transparent 20%), radial-gradient(circle at 85% 8%, rgba(177, 77, 24, 0.16), transparent 16%), radial-gradient(circle at 72% 78%, rgba(255, 235, 202, 0.42), transparent 20%)',
-          },
+          color: '#1e293b',
         },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          backdropFilter: 'blur(14px)',
+          border: '1px solid rgba(0, 0, 0, 0.06)',
+          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          '&:hover': {
+            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+          },
         },
       },
     },
@@ -126,9 +195,33 @@ let theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 16,
-          minHeight: 48,
-          paddingInline: 18,
+          borderRadius: 8,
+          minHeight: 44,
+          paddingInline: 20,
+          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+          '&:hover': {
+            transform: 'translateY(-1px)',
+          },
+          '&:active': {
+            transform: 'translateY(0)',
+          },
+        },
+        contained: {
+          boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+          '&:hover': {
+            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+          },
+          '&:disabled': {
+            backgroundColor: '#e2e8f0',
+            color: 'rgba(30, 41, 59, 0.38)',
+          },
+        },
+        outlined: {
+          borderColor: 'rgba(0, 0, 0, 0.12)',
+          '&:hover': {
+            borderColor: 'currentColor',
+            backgroundColor: 'rgba(0, 102, 204, 0.04)',
+          },
         },
       },
     },
@@ -137,39 +230,125 @@ let theme = createTheme({
         fullWidth: true,
         variant: 'outlined',
       },
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            borderRadius: 8,
+            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+            '& fieldset': {
+              borderColor: 'rgba(0, 0, 0, 0.12)',
+              transition: 'border-color 0.2s',
+            },
+            '&:hover fieldset': {
+              borderColor: 'rgba(0, 0, 0, 0.25)',
+            },
+            '&.Mui-focused fieldset': {
+              borderColor: '#0066cc',
+              borderWidth: 2,
+            },
+          },
+          '& .MuiOutlinedInput-input': {
+            fontSize: '1rem',
+            '&::placeholder': {
+              color: 'rgba(100, 116, 139, 0.6)',
+              opacity: 1,
+            },
+          },
+          '& .MuiInputBase-input:autofill': {
+            WebkitBoxShadow: '0 0 0 1000px #ffffff inset',
+            WebkitTextFillColor: '#1e293b',
+          },
+        },
+      },
     },
     MuiTabs: {
       styleOverrides: {
         root: {
-          minHeight: 56,
-          backgroundColor: '#f1e4d3',
-          borderRadius: 18,
-          padding: 4,
+          minHeight: 52,
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
         },
         indicator: {
-          height: '100%',
-          borderRadius: 14,
-          backgroundColor: '#fffaf4',
-          zIndex: 0,
-        },
-        flexContainer: {
-          gap: 6,
+          height: 3,
+          borderRadius: '3px 3px 0 0',
+          backgroundColor: '#0066cc',
+          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         },
       },
     },
     MuiTab: {
       styleOverrides: {
         root: {
-          zIndex: 1,
-          minHeight: 48,
-          borderRadius: 14,
+          minHeight: 52,
+          textTransform: 'none',
+          fontSize: '1rem',
+          fontWeight: 600,
+          color: '#64748b',
+          transition: 'color 0.2s',
+          '&:hover': {
+            color: '#0066cc',
+            backgroundColor: 'rgba(0, 102, 204, 0.04)',
+          },
+          '&.Mui-selected': {
+            color: '#0066cc',
+          },
         },
       },
     },
     MuiChip: {
       styleOverrides: {
         root: {
-          borderRadius: 999,
+          borderRadius: 8,
+          fontWeight: 600,
+          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+          '&:hover': {
+            transform: 'translateY(-2px)',
+          },
+        },
+        filled: {
+          backgroundColor: '#e6f0ff',
+          color: '#004499',
+        },
+      },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        root: {
+          borderRadius: 8,
+          fontSize: '0.95rem',
+          fontWeight: 500,
+          border: 'none',
+        },
+        standardSuccess: {
+          backgroundColor: '#d1fae5',
+          color: '#065f46',
+        },
+        standardError: {
+          backgroundColor: '#fee2e2',
+          color: '#7f1d1d',
+        },
+        standardWarning: {
+          backgroundColor: '#fef3c7',
+          color: '#78350f',
+        },
+        standardInfo: {
+          backgroundColor: '#dbeafe',
+          color: '#1e40af',
+        },
+        filled: {
+          borderRadius: 8,
+        },
+      },
+    },
+    MuiLink: {
+      styleOverrides: {
+        root: {
+          color: '#0066cc',
+          fontWeight: 600,
+          transition: 'color 0.2s',
+          '&:hover': {
+            color: '#004499',
+            textDecoration: 'underline',
+          },
         },
       },
     },
@@ -196,17 +375,16 @@ const splitLayoutSx = {
 
 const introCardSx = {
   minHeight: { xs: 'auto', md: 620 },
-  color: '#332113',
-  background:
-    'radial-gradient(circle at top left, rgba(255, 242, 205, 0.98), transparent 42%), linear-gradient(160deg, #fff1cf 0%, #efcfac 100%)',
-  border: '1px solid rgba(97, 58, 16, 0.08)',
-  boxShadow: '0 24px 72px rgba(91, 53, 13, 0.14)',
+  color: '#1e293b',
+  background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+  border: '1px solid rgba(0, 0, 0, 0.08)',
+  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
 };
 
 const formCardSx = {
-  backgroundColor: 'background.paper',
-  border: '1px solid rgba(95, 58, 18, 0.1)',
-  boxShadow: '0 24px 72px rgba(66, 44, 15, 0.12)',
+  backgroundColor: '#ffffff',
+  border: '1px solid rgba(0, 0, 0, 0.08)',
+  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
 };
 
 function FeatureChips() {
@@ -217,9 +395,10 @@ function FeatureChips() {
           key={label}
           label={label}
           sx={{
-            bgcolor: 'rgba(255,255,255,0.72)',
-            color: '#4c321c',
+            bgcolor: '#e6f0ff',
+            color: '#004499',
             fontWeight: 600,
+            fontSize: '0.875rem',
           }}
         />
       ))}
@@ -251,7 +430,7 @@ function LoginPage() {
       return;
     }
 
-    navigate('/success');
+    navigate('/dashboard');
   };
 
   const handleOtpRequest = async (event) => {
@@ -285,7 +464,7 @@ function LoginPage() {
       return;
     }
 
-    navigate('/success');
+    navigate('/dashboard');
   };
 
   return (
@@ -604,6 +783,8 @@ function RegisterPage() {
 }
 
 function SuccessPage() {
+  const navigate = useNavigate();
+
   return (
     <Box component="main" sx={shellSx}>
       <Container maxWidth="sm">
@@ -613,14 +794,17 @@ function SuccessPage() {
               <Chip icon={<CheckCircleRoundedIcon />} label="Success" color="success" />
               <Typography variant="h4">Login Successfully</Typography>
               <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
-                The demo authentication flow completed and redirected to the success page exactly as described in the markdown specification.
+                You have successfully logged in! Welcome to the application. You will be redirected to the dashboard.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} useFlexGap>
-                <Button component={RouterLink} to="/login" variant="contained">
-                  Login Again
+                <Button
+                  variant="contained"
+                  onClick={() => navigate('/dashboard')}
+                >
+                  Go to Dashboard
                 </Button>
-                <Button component={RouterLink} to="/register" variant="outlined">
-                  Register Another User
+                <Button component={RouterLink} to="/login" variant="outlined">
+                  Login Again
                 </Button>
               </Stack>
             </Stack>
@@ -639,6 +823,41 @@ function App() {
         <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        
+        {/* Protected Routes with MainLayout */}
+        <Route
+          path="/dashboard"
+          element={
+            <MainLayout userName={localStorage.getItem('username') || 'User'}>
+              <Dashboard />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/user"
+          element={
+            <MainLayout userName={localStorage.getItem('username') || 'User'}>
+              <User />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/sales-order"
+          element={
+            <MainLayout userName={localStorage.getItem('username') || 'User'}>
+              <SalesOrder />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/brand"
+          element={
+            <MainLayout userName={localStorage.getItem('username') || 'User'}>
+              <Brand />
+            </MainLayout>
+          }
+        />
+
         <Route path="/success" element={<SuccessPage />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
